@@ -242,7 +242,7 @@ function c(){if(ok&&performance.now()-t0>=mn){L.classList.add("done");setTimeout
 <section id="jelajah" style="padding-top:clamp(8px,2vw,24px)"><div class="w"><h2 style="font-size:clamp(2rem,4vw,3.4rem);margin-bottom:28px">Mau mulai dari mana?</h2><div class="ex"><a class="xc gl" href="#galeri"><small>01</small><b>Galeri foto</b><span>Hasil sesi Solo, Group, dan Bersama Keluarga.</span><i>→</i></a><a class="xc gl" href="#paket"><small>02</small><b>Paket</b><span>Pilih paket Solo atau Group sesuai kebutuhan sesimu. Paket Video segera hadir.</span><i>→</i></a><a class="xc gl" href="#proses"><small>03</small><b>Proses</b><span>Dari booking sampai foto jadi, lengkap dengan batas waktunya.</span><i>→</i></a><a class="xc gl hot" href="#booking"><small>04</small><b>Booking</b><span>Konfirmasi jadwal dulu lewat WhatsApp admin, lalu isi data sesimu.</span><i>→</i></a><a class="xc gl" href="#ketentuan"><small>05</small><b>Ketentuan</b><span>Pembayaran, jadwal, hasil foto, dan peralatan.</span><i>→</i></a></div></div></section>
 <section class="ctas"><div class="w"><div class="cta2 gl"><h2>Wisudamu cuma sekali. Yuk, abadikan.</h2><p>Pilih paket, tentukan jadwal, dan biarkan kami yang urus fotonya.</p><div class="btns2"><a class="btn f" href="#booking">Booking sekarang</a><a class="btn gl" id="chat2" target="_blank" rel="noopener">Chat admin</a></div></div></div></section>
 </div>
-<section class="pg" id="galeri" hidden><div class="w"><div class="gh"><div><h2>Galeri foto</h2><p class="lead">Potret dari sesi Solo, Group, dan Bersama Keluarga.</p></div><div class="tgl gl" id="tg" role="group" aria-label="Ukuran foto"><i class="th"></i><button data-d="s" aria-pressed="false" title="Kecil">S</button><button data-d="m" aria-pressed="true" title="Sedang">M</button><button data-d="l" aria-pressed="false" title="Besar">L</button></div></div><div class="ms" id="ms" data-d="m"></div></div></section>
+<section class="pg" id="galeri" hidden><div class="w"><div class="gh"><div><h2>Galeri foto</h2><p class="lead">Potret dari sesi Solo, Group, dan Bersama Keluarga.</p></div><div class="tgl gl" id="gtg" role="group" aria-label="Ukuran foto"><i class="th"></i><button data-d="s" aria-pressed="false" title="Kecil">S</button><button data-d="m" aria-pressed="true" title="Sedang">M</button><button data-d="l" aria-pressed="false" title="Besar">L</button></div></div><div class="ms" id="ms" data-d="m"></div></div></section>
 
 <section class="pg" id="paket" hidden><div class="w"><h2>Pilih paket</h2><p class="lead">Pilih jenis paket, lalu pilih sub paketnya. Semua hasil dikirim lewat Google Drive.</p>
 <div class="swrow"><div class="seg gl" id="fam" role="group" aria-label="Jenis paket"><i class="th"></i><button data-fam="solo" aria-pressed="true">Solo</button><button data-fam="group" aria-pressed="false">Group</button><button data-fam="video" class="soon" aria-pressed="false">Video</button></div><div class="seg gl sub" id="sub" role="group" aria-label="Pilihan paket"><i class="th"></i></div></div>
@@ -345,12 +345,12 @@ function renderSub(f,k){const s=$("sub");s.querySelectorAll("button").forEach(b=
 Q("#fam button").forEach(b=>b.onclick=()=>pick(lastSub[b.dataset.fam]));
 renderSub("solo","small");const lf=liquid($("fam"),"data-fam","solo"),ls=liquid($("sub"),"data-pick","small");
 const _up=up;up=function(){_up();const k=vk||pk||"small";if(k!==sk){const fw=ORD.indexOf(k)>ORD.indexOf(sk),f=P[k].fam;lastSub[f]=k;if(f!==cf){cf=f;renderSub(f,k);lf(f,true);ls(k,false)}else{mark(k);ls(k,true)}sk=k;const pn=document.querySelector(".pn");pn.classList.remove("sw1","sw2");void pn.offsetWidth;pn.classList.add(fw?"sw1":"sw2")}};
-const lg=liquid($("tg"),"data-d","m");
-Q("#tg button").forEach(b=>b.onclick=()=>{$("ms").dataset.d=b.dataset.d;Q("#tg button").forEach(x=>x.setAttribute("aria-pressed",x===b));lg(b.dataset.d,true)});
+const lg=liquid($("gtg"),"data-d","m");
+Q("#gtg button").forEach(b=>b.onclick=()=>{$("ms").dataset.d=b.dataset.d;Q("#gtg button").forEach(x=>x.setAttribute("aria-pressed",x===b));lg(b.dataset.d,true)});
 const PG=["home","galeri","paket","proses","booking","ketentuan"],TT={galeri:"Galeri foto",paket:"Paket",proses:"Proses",booking:"Booking",ketentuan:"Ketentuan"};
 function route(){document.querySelector(".hd").classList.remove("open");$("mb").setAttribute("aria-expanded","false");const h=(location.hash||"#home").slice(1),id=PG.includes(h)?h:"home";
 Q(".pg").forEach(s=>{s.hidden=s.id!==id});Q(".hd nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+id));
-document.title="Kalanara Graduation – "+(TT[id]||"Foto Wisuda");
+
 if(id==="paket"){lf(cf,false);ls(sk,false)}if(id==="galeri"){buildGal();lg($("ms").dataset.d,false)}
 window.scrollTo({top:0,left:0,behavior:"instant"})}
 addEventListener("hashchange",route);route();
